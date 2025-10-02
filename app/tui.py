@@ -60,7 +60,14 @@ class SSHNavigatorApp(App):
     CSS = """
     Screen { layout: vertical; }
     Static#splash { height: 1fr; content-align: center middle; color: cyan; }
-    Static#banner { content-align: center top; color: cyan; }
+
+    Horizontal#layout { height: 1fr; }
+    Vertical#main { width: 4fr; }
+    Static#banner { width: 1.3fr; content-align: right top; padding: 0 1; color: cyan; }
+
+    Breadcrumbs { height: 1; padding: 0 1; }
+    Input { height: 1; border: none; padding: 0 1; }
+    ListView { height: 1fr; }
     """
 
     BINDINGS = [
@@ -89,17 +96,16 @@ class SSHNavigatorApp(App):
         yield self.splash
 
         yield Header(show_clock=False)
-        # Toggleable in-app banner (hidden by default)
-        self.banner = Static(BANNER, id="banner")
-        self.banner.display = False
-        yield self.banner
-
-        with Vertical():
-            self.breadcrumbs = Breadcrumbs()
-            yield self.breadcrumbs
-            yield Input(placeholder="Filter... (/)", id="filter")
-            self.list_view = ListView()
-            yield self.list_view
+        with Horizontal(id="layout"):
+            with Vertical(id="main"):
+                self.breadcrumbs = Breadcrumbs()
+                yield self.breadcrumbs
+                yield Input(placeholder="Filter... (/)", id="filter")
+                self.list_view = ListView()
+                yield self.list_view
+            # Right-side banner (visible by default)
+            self.banner = Static(BANNER, id="banner")
+            yield self.banner
         yield Footer()
 
     def on_mount(self) -> None:

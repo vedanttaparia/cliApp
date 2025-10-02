@@ -1,0 +1,42 @@
+{
+  "ssh_command_template": "ssh -p {port} {identity_part}{user}@{host}",
+  "items": [
+    { "name": "local" },
+    {
+      "name": "prod",
+      "children": [
+        {
+          "name": "us-east",
+          "children": [
+            {"name": "web-01", "host": "web01.prod.example.com", "user": "ubuntu", "port": 22},
+            {"name": "web-02", "host": "web02.prod.example.com", "user": "ubuntu", "identity_file": "~/.ssh/prod_web"}
+          ]
+        },
+        {
+          "name": "eu-west",
+          "children": [
+            {"name": "api-01", "host": "10.0.12.34", "user": "ec2-user"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "staging",
+      "ssh_command_template": "ssh -o StrictHostKeyChecking=no -p {port} {identity_part}{user}@{host}",
+      "children": [
+        {
+          "name": "blue",
+          "children": [
+            {"name": "edge", "host": "edge.stg.example.com", "port": 2222}
+          ]
+        },
+        {
+          "name": "green",
+          "children": [
+            {"name": "db", "host": "192.168.10.20", "user": "postgres"}
+          ]
+        }
+      ]
+    }
+  ]
+}

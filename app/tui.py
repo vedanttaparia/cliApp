@@ -10,18 +10,18 @@ from textual.reactive import reactive
 from textual.widgets import Footer, Header, Input, Label, ListItem, ListView, Static
 
 from .config import Inventory, Node, flatten_path
-from .ssh import ExecCommand, build_ssh_command, build_local_shell_command, run_exec, wrap_with_chromaterm
+from .ssh import ExecCommand, build_ssh_command, build_local_shell_command, run_exec
 
 
 SPLASH_BANNER = r"""
-                            $$\                      $$\      $$$$$$\   $$$$$$\  $$\   $$\ 
-                            $$ |                     $$ |    $$  __$$\ $$  __$$\ $$ |  $$ |
- $$\    $$\  $$$$$$\   $$$$$$$ | $$$$$$\  $$$$$$$\ $$$$$$\   $$ /  \__|$$ /  \__|$$ |  $$ |
- \$$\  $$  |$$  __$$\ $$  __$$ | \____$$\ $$  __$$\\_$$  _|  \$$$$$$\  \$$$$$$\  $$$$$$$$ |
-  \$$\$$  / $$$$$$$$ |$$ /  $$ | $$$$$$$ |$$ |  $$ | $$ |     \____$$\  \____$$\ $$  __$$ |
-   \$$$  /  $$   ____|$$ |  $$ |$$  __$$ |$$ |  $$ | $$ |$$\ $$\   $$ |$$\   $$ |$$ |  $$ |
-    \$  /   \$$$$$$$\ \$$$$$$$ |\$$$$$$$ |$$ |  $$ | \$$$$  |\$$$$$$  |\$$$$$$  |$$ |  $$ |
-     \_/     \_______| \_______| \_______|\__|  \__|  \____/  \______/  \______/ \__|  \__|
+                            $$\\                      $$\\      $$$$$$\\   $$$$$$\\  $$\\   $$\\ 
+                            $$ |                     $$ |    $$  __$$\\ $$  __$$\\ $$ |  $$ | 
+\\$$    $$\\  $$$$$$\\   $$$$$$$ | $$$$$$\  $$$$$$$\\ $$$$$$\   $$ /  \__|$$ /  \__|$$ |  $$ | 
+ \\$$\\  $$  |$$  __$$\\ $$  __$$ | \\____$$\\ $$  __$$\\ \\_$$  _|
+  \\$$\\$$  / $$$$$$$$ |$$ /  $$ | $$$$$$$ |$$ |  $$ | $$ |     \\____$$\\  \\____$$\\ $$$$$$$$ | 
+   \\$$$  /  $$   ____|$$ |  $$ |$$  __$$ |$$ |  $$ | $$ |\\$$\\ $$\\   $$ |\\$$\\   $$ |$$  __$$ | 
+    \\$  /   \\$$$$$$$\\ \\$$$$$$$ | \\$$$$$$$ |$$ |  $$ | \\$$$$  |\\$$$$$$  |\\$$$$$$  |$$ |  $$ | 
+     \\_/     \\_______| \\_______| \\_______|\\__|  \\__|  \\____/  \\______/  \\______/ \\__|  \\__| 
 """
 
 BANNER = r"""
@@ -200,10 +200,9 @@ class SSHNavigatorApp(App):
 
         if node.name.lower() == "local" and node.host is None:
             exec_cmd = build_local_shell_command()
-            exec_cmd = wrap_with_chromaterm(exec_cmd, self.inventory.use_chromaterm, self.inventory.chromaterm_config)
             self.app.bell()
             with self.app.suspend():
-                run_exec(exec_cmd)
+                run_exec(exec_cmd, self.inventory.use_chromaterm, self.inventory.chromaterm_config)
             return
 
         if node.host:
@@ -213,10 +212,9 @@ class SSHNavigatorApp(App):
                 if ancestor.ssh_command_template:
                     inherited_template = ancestor.ssh_command_template
             exec_cmd = build_ssh_command(node, inherited_template or self.inventory.default_template)
-            exec_cmd = wrap_with_chromaterm(exec_cmd, self.inventory.use_chromaterm, self.inventory.chromaterm_config)
             self.app.bell()
             with self.app.suspend():
-                run_exec(exec_cmd)
+                run_exec(exec_cmd, self.inventory.use_chromaterm, self.inventory.chromaterm_config)
 
     async def on_key(self, event: events.Key) -> None:
         if event.key == "escape":

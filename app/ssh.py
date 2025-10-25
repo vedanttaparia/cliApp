@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import os
 import shlex
-import shutil
 import subprocess
 from dataclasses import dataclass
 from typing import Optional
 
 from .config import Node, compute_effective_template_chain
+from chromaterm.cli import main as ct_main
 
 
 @dataclass
@@ -55,19 +55,16 @@ def build_local_shell_command() -> ExecCommand:
     return ExecCommand(command_str=cmd)
 
 
-def wrap_with_chromaterm(command: ExecCommand, enabled: bool, config_path: Optional[str]) -> ExecCommand:
-    if not enabled:
-        return command
-    if shutil.which("chroma") is None:
-        # chroma not installed; fall back silently
-        return command
-    cfg = f" --config {shlex.quote(config_path)}" if config_path else ""
-    wrapped = f"chroma{cfg} -- {command.command_str}"
-    return ExecCommand(command_str=wrapped)
-
-
-def run_exec(command: ExecCommand) -> int:
-    try:
-        return subprocess.call(command.command_str, shell=True)
-    except KeyboardInterrupt:
-        return 130
+def run_exec(command: ExecCommand, use_chromaterm: bool, chromaterm_config: Optional[str]) -> int:
+    if use_chromaterm:
+        args = []
+        if chromaterm_config:
+            args.extend(["--config", chromaterm_config])
+        args.extend(["--"]) 
+        args.extend(shlex.split(command.command_str))
+        return ct_main(args)
+    else:
+        try:
+            return subprocess.call(command.command_str, shell=True)
+        except KeyboardInterrupt:
+            return 130

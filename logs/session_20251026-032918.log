@@ -1,0 +1,25 @@
+]0;vedant@ArchLinux:~/Github/cliApp2[?2004h]0;~/Github/cliApp2 l;s[K[Ks
+[?2004lPermissions Size User   Date Modified Name
+drwxr-xr-x     - vedant 26 Oct 03:27  app
+drwxr-xr-x     - vedant 26 Oct 03:29  logs
+.rw-r--r--   600 vedant 26 Oct 02:23  main.py
+.rw-r--r--     0 vedant 26 Oct 02:55  output.log
+.rw-r--r--  2.3k vedant 26 Oct 02:23  README.md
+.rw-r--r--    64 vedant 26 Oct 03:10  requirements.txt
+.rw-r--r--  1.1k vedant 26 Oct 02:23  sample.json
+.rw-r--r--   972 vedant 26 Oct 02:23  sample.yaml
+]0;vedant@ArchLinux:~/Github/cliApp2[?2004h]0;~/Github/cliApp2 ls -la
+[?2004lPermissions Size User   Date Modified Name
+drwxr-xr-x     - vedant 26 Oct 03:15  .git
+drwxr-xr-x     - vedant 26 Oct 02:25  .venv
+drwxr-xr-x     - vedant 26 Oct 03:27  app
+drwxr-xr-x     - vedant 26 Oct 03:29  logs
+.rw-r--r--    23 vedant 26 Oct 02:23  .gitignore
+.rw-r--r--   600 vedant 26 Oct 02:23  main.py
+.rw-r--r--     0 vedant 26 Oct 02:55  output.log
+.rw-r--r--  2.3k vedant 26 Oct 02:23  README.md
+.rw-r--r--    64 vedant 26 Oct 03:10  requirements.txt
+.rw-r--r--  1.1k vedant 26 Oct 02:23  sample.json
+.rw-r--r--   972 vedant 26 Oct 02:23  sample.yaml
+]0;vedant@ArchLinux:~/Github/cliApp2[?2004h]0;~/Github/cliApp2 [?2004l
+logout
